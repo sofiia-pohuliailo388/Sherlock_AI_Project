@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мій AI Бот</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; background: #f4f4f9; }
+        .chat-container { width: 400px; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        input { width: 80%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        button { padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        #response { margin-top: 20px; padding: 10px; background: #e9ecef; border-radius: 5px; min-height: 50px; }
+        .score { font-size: 0.8em; color: #666; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <h3>Запитай мого бота 🤖</h3>
+        <input type="text" id="query" placeholder="Напишіть питання...">
+        <button onclick="askBot()">OK</button>
+        
+        <div id="response">Тут буде відповідь...</div>
+        <div id="score" class="score"></div>
+    </div>
+
+    <script>
+        async function askBot() {
+            const query = document.getElementById('query').value;
+            const resDiv = document.getElementById('response');
+            const scoreDiv = document.getElementById('score');
+            
+            resDiv.innerText = "Думаю...";
+            
+            // Звертаємось до твого API
+            const response = await fetch(`/ask?query=${query}`);
+            const data = await response.json();
+            
+            if (data.error) {
+                resDiv.innerText = data.error;
+                scoreDiv.innerText = "";
+            } else {
+                resDiv.innerText = data.answer;
+                scoreDiv.innerText = `Впевненість ШІ: ${data.score}`;
+            }
+        }
+    </script>
+</body>
+</html>
