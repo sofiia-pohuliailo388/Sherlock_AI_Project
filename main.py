@@ -24,6 +24,7 @@ except FileNotFoundError:
 
 def log_event(query, score, answer): 
     with open("chat_history.txt", "a", encoding = "utf-8") as f: 
+
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         f.write(f"[{timestamp}], Q: {query} | Score: {score} | A: {answer}\n") 
                                             
